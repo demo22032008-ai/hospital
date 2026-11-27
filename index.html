@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Portal – MediConsult</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ══ TOP NAVIGATION ══════════════════════════════════════ -->
+<header class="topbar">
+  <a href="index.html" class="topbar-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </svg>
+    MediConsult
+  </a>
+
+  <nav class="topbar-switcher">
+    <button class="switcher-btn active" onclick="location.href='index.html'">🏥 Patient Portal</button>
+    <button class="switcher-btn" onclick="location.href='doctor.html'">👨‍⚕️ Doctor Dashboard</button>
+  </nav>
+
+  <div class="topbar-time" id="live-clock">--:-- --</div>
+</header>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="hero-badge"><span></span> Secure · HIPAA-Ready · Phase 1</div>
+    <h1>Patient Portal</h1>
+    <p>Book your teleconsultation, view upcoming appointments, and access past consultation notes.</p>
+  </div>
+</section>
+
+<!-- ══ MAIN CONTENT ════════════════════════════════════════ -->
+<main class="main-content">
+  <div class="grid-2">
+
+    <!-- ── LEFT: Booking Form ───────────────────────────── -->
+    <div class="card">
+      <div class="card-header">
+        <h2>📋 Book a Consultation</h2>
+      </div>
+      <div class="card-body">
+        <form id="booking-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="patient-name">Full Name <span>*</span></label>
+              <input class="form-input" type="text" id="patient-name" placeholder="e.g. Priya Sharma" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patient-age">Age <span>*</span></label>
+              <input class="form-input" type="number" id="patient-age" placeholder="e.g. 34" min="1" max="120" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="symptoms">Symptoms / Chief Complaint <span>*</span></label>
+            <textarea class="form-textarea" id="symptoms" rows="3"
+              placeholder="Describe your symptoms, e.g. Fever for 3 days, mild headache, fatigue..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="slot-time">Preferred Time Slot <span>*</span></label>
+            <input class="form-input" type="datetime-local" id="slot-time" required />
+          </div>
+
+          <div class="form-group" style="margin-top:4px;">
+            <label class="form-label" for="specialty">Consultation Type</label>
+            <select class="form-select" id="specialty">
+              <option value="General">General Medicine</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Dermatology">Dermatology</option>
+              <option value="Orthopedics">Orthopedics</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Neurology">Neurology</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="submit-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+            Confirm Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: Upcoming & Past Appointments ──────────── -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      <!-- Upcoming -->
+      <div class="card">
+        <div class="card-header">
+          <h2>📅 Upcoming Appointment</h2>
+          <button class="btn btn-ghost btn-sm" onclick="loadPatientAppointments()">↻ Refresh</button>
+        </div>
+        <div class="card-body" id="upcoming-container">
+          <div class="empty-state">
+            <div class="empty-state-icon">🗓️</div>
+            <div class="empty-state-text">No upcoming appointments.<br>Book one on the left!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Consultation Notes -->
+      <div class="card">
+        <div class="card-header">
+          <h2>📂 Past Consultation Notes</h2>
+        </div>
+        <div class="card-body" id="past-container">
+          <div class="empty-state">
+            <div class="empty-state-icon">📄</div>
+            <div class="empty-state-text">No past records yet.<br>Completed consultations appear here.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ══ TOAST CONTAINER ═════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<script type="module" src="js/patient.js"></script>
+</body>
+</html>
+

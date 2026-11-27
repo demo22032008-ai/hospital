@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard – MediConsult</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ══ TOP NAVIGATION ══════════════════════════════════════ -->
+<header class="topbar">
+  <a href="index.html" class="topbar-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </svg>
+    MediConsult
+  </a>
+
+  <nav class="topbar-switcher">
+    <button class="switcher-btn" onclick="location.href='index.html'">🏥 Patient Portal</button>
+    <button class="switcher-btn active" onclick="location.href='doctor.html'">👨‍⚕️ Doctor Dashboard</button>
+  </nav>
+
+  <div class="topbar-time" id="live-clock">--:-- --</div>
+</header>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="hero-badge"><span></span> Live Consultation Mode</div>
+    <h1>Doctor Dashboard</h1>
+    <p>Manage your patient queue, start consultations, and record clinical notes & transcripts.</p>
+  </div>
+</section>
+
+<!-- ══ STATS ROW ═══════════════════════════════════════════ -->
+<div class="stats-row" id="stats-row">
+  <div class="stat-chip">
+    <div class="stat-chip-icon">📋</div>
+    <div>
+      <div class="stat-chip-num" id="stat-scheduled">—</div>
+      <div class="stat-chip-lbl">Scheduled</div>
+    </div>
+  </div>
+  <div class="stat-chip">
+    <div class="stat-chip-icon">🟡</div>
+    <div>
+      <div class="stat-chip-num" id="stat-inprogress">—</div>
+      <div class="stat-chip-lbl">In Progress</div>
+    </div>
+  </div>
+  <div class="stat-chip">
+    <div class="stat-chip-icon">✅</div>
+    <div>
+      <div class="stat-chip-num" id="stat-completed">—</div>
+      <div class="stat-chip-lbl">Completed</div>
+    </div>
+  </div>
+  <div class="stat-chip">
+    <div class="stat-chip-icon">👥</div>
+    <div>
+      <div class="stat-chip-num" id="stat-total">—</div>
+      <div class="stat-chip-lbl">Total Today</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN CONTENT ════════════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- Active Consultation Workspace (hidden by default) -->
+  <div class="workspace-panel" id="workspace-panel">
+    <div class="workspace-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:1.2rem;">🩺</span>
+        <div>
+          <h3 id="ws-patient-name">Patient Name</h3>
+          <div style="font-size:.8rem;opacity:.8;" id="ws-patient-subline">Age — · Slot —</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="badge badge-inprogress"><span class="badge-dot"></span>In Progress</span>
+        <button class="workspace-close" onclick="closeWorkspace()" title="Close workspace">✕</button>
+      </div>
+    </div>
+
+    <div class="workspace-body">
+      <!-- Left: Patient Details + Meet + Timer -->
+      <div class="workspace-left">
+        <div class="workspace-section-title">📋 Patient Details</div>
+        <div class="patient-detail-grid" id="ws-details-grid">
+          <span class="patient-detail-label">Name</span>      <span class="patient-detail-value" id="ws-name">—</span>
+          <span class="patient-detail-label">Age</span>       <span class="patient-detail-value" id="ws-age">—</span>
+          <span class="patient-detail-label">Symptoms</span>  <span class="patient-detail-value" id="ws-symptoms">—</span>
+          <span class="patient-detail-label">Slot Time</span> <span class="patient-detail-value" id="ws-slot">—</span>
+          <span class="patient-detail-label">Status</span>    <span class="patient-detail-value" id="ws-status-cell">—</span>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-box mt-4">
+          <div class="timer-label">🕐 Consultation Duration</div>
+          <div class="timer-digits" id="consult-timer">00:00:00</div>
+        </div>
+
+        <!-- Google Meet Link -->
+        <div class="workspace-section-title" style="margin-top:16px;">🎥 Video Consultation</div>
+        <div class="meet-link-box" id="meet-link-box">
+          <span class="meet-icon">📹</span>
+          <a href="#" id="meet-link-anchor" target="_blank">Google Meet link will appear here (Phase 2)</a>
+        </div>
+        <button class="btn btn-accent btn-full" id="join-meet-btn" onclick="joinMeet()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/></svg>
+          Join Google Meet
+        </button>
+
+        <!-- Finish Button -->
+        <button class="btn btn-success btn-full mt-4" id="finish-btn" onclick="finishConsultation()">
+          ✓ Mark Consultation Complete
+        </button>
+      </div>
+
+      <!-- Right: Notes & Transcript -->
+      <div class="workspace-right">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this,'tab-notes')">📝 Clinical Notes</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-soap')">🧾 SOAP Notes</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-transcript')">🎙️ Transcript</button>
+        </div>
+
+        <!-- Clinical Notes -->
+        <div class="tab-panel active" id="tab-notes">
+          <div class="workspace-section-title">Clinical Notes</div>
+          <textarea class="notes-box" id="clinical-notes" placeholder="Enter clinical observations, diagnosis, treatment plan...&#10;&#10;e.g.&#10;• Chief Complaint: Fever 3 days&#10;• Vitals: BP 120/80, Temp 38.5°C&#10;• Assessment: Viral fever, Rule out dengue&#10;• Plan: CBC, NS1 Ag test, paracetamol"></textarea>
+          <button class="btn btn-primary btn-sm mt-4" onclick="saveNotes()">💾 Save Notes</button>
+        </div>
+
+        <!-- SOAP Notes -->
+        <div class="tab-panel" id="tab-soap">
+          <div class="workspace-section-title">SOAP Framework</div>
+          <div class="form-group">
+            <label class="form-label">S – Subjective</label>
+            <textarea class="notes-box" id="soap-s" rows="2" placeholder="Patient's reported symptoms and history..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">O – Objective</label>
+            <textarea class="notes-box" id="soap-o" rows="2" placeholder="Examination findings, vitals, test results..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">A – Assessment</label>
+            <textarea class="notes-box" id="soap-a" rows="2" placeholder="Diagnosis or differential diagnoses..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">P – Plan</label>
+            <textarea class="notes-box" id="soap-p" rows="2" placeholder="Treatment, medications, follow-up..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="saveSOAP()">💾 Save SOAP Notes</button>
+        </div>
+
+        <!-- Transcript -->
+        <div class="tab-panel" id="tab-transcript">
+          <div class="workspace-section-title">AI Transcript <span style="font-size:.7rem;color:var(--clr-muted);font-weight:400;text-transform:none;">(Gemini – Phase 2)</span></div>
+          <div class="transcript-box" id="transcript-viewer">
+            <div class="transcript-placeholder">
+              🎙️ Live transcript will appear here in Phase 2<br>
+              (Powered by Gemini AI speech recognition)<br><br>
+              <span class="t-time">[00:00]</span> <span class="t-speaker">Doctor:</span> Good morning, how are you feeling today?<br>
+              <span class="t-time">[00:04]</span> <span class="t-speaker">Patient:</span> I've had a fever for the past three days...<br>
+              <span class="t-time">[00:09]</span> <span class="t-speaker">Doctor:</span> Do you have any other symptoms?<br>
+            </div>
+          </div>
+          <div class="mt-4" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Gemini transcription will be enabled in Phase 2 🤖','info')">
+              🤖 Generate AI Summary (Phase 2)
+            </button>
+            <button class="btn btn-ghost btn-sm" onclick="copyTranscript()">📋 Copy Transcript</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Patient Queue ────────────────────────────────────── -->
+  <div class="card" style="margin-top:0;">
+    <div class="card-header">
+      <h2>🗂️ Patient Queue</h2>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select class="form-select" id="filter-status" style="padding:6px 12px;font-size:.82rem;width:auto;" onchange="filterQueue()">
+          <option value="">All Patients</option>
+          <option value="Scheduled">Scheduled</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="loadDoctorQueue()">↻ Refresh</button>
+      </div>
+    </div>
+    <div class="card-body" id="queue-container">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        Loading patient queue…
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ TOAST CONTAINER ═════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<script type="module" src="js/doctor.js"></script>
+</body>
+</html>
+

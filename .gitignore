@@ -1,0 +1,27 @@
+# ── OS ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ───────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ── PHP / Backend ────────────────────────────────────────────
+# Sensitive DB config (never commit real credentials)
+api/db-credentials.php
+
+# ── Node (if added later) ────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── Env files ────────────────────────────────────────────────
+.env
+.env.local
+
+# ── Logs ────────────────────────────────────────────────────
+*.log
