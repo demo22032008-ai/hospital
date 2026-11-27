@@ -11,10 +11,6 @@ desktop.ini
 *.njsproj
 *.sln
 
-# ── PHP / Backend ────────────────────────────────────────────
-# Sensitive DB config (never commit real credentials)
-api/db-credentials.php
-
 # ── Node (if added later) ────────────────────────────────────
 node_modules/
 npm-debug.log*
@@ -25,3 +21,4 @@ npm-debug.log*
 
 # ── Logs ────────────────────────────────────────────────────
 *.log
+
